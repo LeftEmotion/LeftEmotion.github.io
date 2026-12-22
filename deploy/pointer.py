@@ -7,8 +7,8 @@ from urllib.parse import quote
 from uuid import uuid4
 
 ASSETS = 'mouse-1222'
-STYLE = b'<link rel="stylesheet" href="/mouse-1222/pointer.css">'
-SCRIPT = b'<script type="module" src="/mouse-1222/pointer.js?v=2"></script>'
+STYLE = b'<link rel="stylesheet" href="/mouse-1222/pointer.css?v=3">'
+SCRIPT = b'<script type="module" src="/mouse-1222/pointer.js?v=3"></script>'
 INTEGRITY = 'RCzOhTGy8I9epa8ER2n1UbnZ775KHJ8mfa5LM+ucXQ/dFoFSdM9ZGCcfNmKDNBDpIOFrlVuTL7bevi+uMxtJpQ=='
 
 def package():
@@ -22,6 +22,9 @@ def package():
                 for name in ['dist/ba-click-fx.js', 'LICENSE', 'THIRD_PARTY_NOTICES.md']}
 
 def build(src, dest, assets):
+    old_style = STYLE.replace(b'?v=3', b'')
+    old_script = SCRIPT.replace(b'?v=3', b'?v=2')
+    updating = (src / ASSETS).is_dir()
     pages = list(src.rglob('*.html'))
     if not pages or src / 'index.html' not in pages:
         raise ValueError('Missing website')
@@ -29,15 +32,24 @@ def build(src, dest, assets):
         data = page.read_bytes()
         if page.is_symlink() or data.count(b'</head>') != 1 or data.count(b'</body>') != 1 or STYLE in data:
             raise ValueError(page)
+        if updating and (data.count(old_style) != 1 or data.count(old_script) != 1):
+            raise ValueError(page)
     shutil.copytree(src, dest, symlinks=True)
     folder = dest / ASSETS
-    folder.mkdir(mode=0o755)
+    if folder.is_symlink():
+        raise ValueError(folder)
+    folder.mkdir(mode=0o755, exist_ok=updating)
     for name, raw in assets.items():
         file = folder / name
+        if file.is_symlink():
+            raise ValueError(file)
         file.write_bytes(raw)
         file.chmod(0o644)
     for page in pages:
         path = dest / page.relative_to(src)
+        if updating:
+            path.write_bytes(page.read_bytes().replace(old_style, STYLE).replace(old_script, SCRIPT))
+            continue
         data = page.read_bytes().replace(b'</head>', STYLE + b'\n</head>').replace(b'</body>', SCRIPT + b'\n</body>')
         path.write_bytes(data)
     return [page.relative_to(src) for page in pages]
