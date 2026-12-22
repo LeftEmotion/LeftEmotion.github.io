@@ -1,0 +1,6 @@
+// Keep the static site and rebuilt Hexo pages in sync.
+hexo.extend.filter.register('after_render:html', html => {
+  if (html.includes('/mouse-1222/pointer.js') || !html.includes('</body>')) return html;
+  return html.replace('</head>', '<link rel="stylesheet" href="/mouse-1222/pointer.css">\n</head>')
+    .replace('</body>', '<script type="module" src="/mouse-1222/pointer.js"></script>\n</body>');
+}, 25);

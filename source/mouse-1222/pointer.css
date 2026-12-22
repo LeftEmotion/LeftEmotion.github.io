@@ -1,0 +1,32 @@
+#mythra-pointer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  object-fit: none;
+  object-position: 0 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+}
+@keyframes mythra-frames {
+  to { object-position: -768px 0; }
+}
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.mythra-pointing, html.mythra-pointing * { cursor: none !important; }
+  html.mythra-pointing #mythra-pointer {
+    display: block;
+    animation: mythra-frames 800ms steps(12, end) infinite;
+  }
+}
+@media (any-pointer: fine) and (prefers-reduced-motion: reduce) {
+  html, body, a[href], button:not(:disabled), [role="button"] {
+    cursor: url("./still.png") 0 0, auto;
+  }
+}
