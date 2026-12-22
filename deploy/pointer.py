@@ -8,7 +8,7 @@ from uuid import uuid4
 
 ASSETS = 'mouse-1222'
 STYLE = b'<link rel="stylesheet" href="/mouse-1222/pointer.css">'
-SCRIPT = b'<script type="module" src="/mouse-1222/pointer.js"></script>'
+SCRIPT = b'<script type="module" src="/mouse-1222/pointer.js?v=2"></script>'
 INTEGRITY = 'RCzOhTGy8I9epa8ER2n1UbnZ775KHJ8mfa5LM+ucXQ/dFoFSdM9ZGCcfNmKDNBDpIOFrlVuTL7bevi+uMxtJpQ=='
 
 def package():

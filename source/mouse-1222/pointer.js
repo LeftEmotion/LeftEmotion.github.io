@@ -5,7 +5,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
 const sprite = new Image();
 sprite.alt = '';
-sprite.hidden = true;
+sprite.width = 0;
 sprite.draggable = false;
 sprite.setAttribute('aria-hidden', 'true');
 sprite.id = 'mythra-pointer';
