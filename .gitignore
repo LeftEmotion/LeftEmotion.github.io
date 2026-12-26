@@ -6,3 +6,11 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+flex.json
+*.xml.private
