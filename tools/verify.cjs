@@ -8,7 +8,8 @@ const checks={
  'js/moments.js':['/moments.json','/recent-x.json','mm-months','rx-origin'],
  'rss.xml':['<rss version="2.0"','<link>https://yutsingleen.com/','<item>','</channel></rss>'],
  'js/site-search.js':['/site-search.json','local-search-result'],
- 'css/site-details.css':['.site-credit','.is-active'],
+ 'js/seasons.js':['mythra-season','season-toggle-btn','prefers-reduced-motion'],
+ 'css/site-details.css':['.site-credit','.is-active','#mythra-season'],
  'js/activity.js':['/activity.json','gh-tip'],
  'mouse-1222/pointer.js':['BAClickFX']
 };
@@ -34,7 +35,7 @@ for(const f of fs.readdirSync('public',{recursive:true})){
   assert(s.includes('href="/'+route+'/"'),f+' missing '+route);
  }
  assert.equal(s.split('/mouse-1222/pointer.js').length,2,f);
- for(const mark of ['/js/site-search.js?v=','/css/site-details.css?v=','class="site-credit"','href="/rss.xml"']){
+ for(const mark of ['/js/site-search.js?v=','/js/seasons.js?v=','/css/site-details.css?v=','id="season-toggle-btn"','class="site-credit"','href="/rss.xml"']){
   assert(s.includes(mark),f+' missing '+mark);
  }
  assert(!s.includes('https://leftemotion.github.io/'),f+' stale domain');

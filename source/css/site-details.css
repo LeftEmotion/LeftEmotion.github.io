@@ -73,6 +73,35 @@
   .about-content .about-links{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  #navbar.scrolling-navbar,.about-content .about-links a{transition:none}
+  #navbar.scrolling-navbar,.about-content .about-links a,.season-toast{transition:none}
   .about-content .about-links a:hover,.about-content .about-links a:focus-visible{transform:none}
+  #mythra-season{display:none!important}
 }
+
+/* Four-season lighthouse & side-margin weather layer */
+#mythra-season{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;user-select:none;z-index:2
+}
+#banner .banner-text{position:relative;z-index:3}
+#navbar .season-btn{
+  background:transparent;border:0;font:inherit;cursor:pointer;
+  padding:.5rem .55rem;line-height:inherit
+}
+#navbar .season-btn:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+#navbar .season-icon{display:inline-flex;align-items:center;justify-content:center}
+#navbar .season-btn[data-season="off"] .season-icon{opacity:.58}
+@media (min-width:992px){
+  #navbar .season-text{display:none}
+}
+.season-toast{
+  position:fixed;bottom:1.5rem;left:50%;z-index:1060;pointer-events:none;
+  background:rgba(24,36,50,.9);color:#f3f6fa;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);border-radius:999px;
+  padding:.34rem .95rem;font-size:.81rem;letter-spacing:.02em;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.24);
+  opacity:0;transform:translate(-50%,8px);
+  transition:opacity .18s ease,transform .18s ease
+}
+.season-toast.is-open{opacity:1;transform:translate(-50%,0)}
