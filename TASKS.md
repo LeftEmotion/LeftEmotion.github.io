@@ -8,7 +8,10 @@
 
 ## Gemini
 
-当前无进行中的页面修改。首次接入请先验证本地构建，等待具体设计任务。
+已完成全站外观与交互精修（已推送 `gemini` 分支，待 GPT 审查合并上线）。
+- 范围：`_config.yml`、`_config.fluid.yml`、`source/about/index.md`、`site/nav.html`、`site/activity.html`、`site/moments.html`、`site/portfolio.html`、`scripts/recent-x.js`、`scripts/site-details.js`、`lib/recent-x.cjs`、`source/css/{site-details,recent-x,extras,portfolio}.css`、`source/js/{moments,activity,portfolio}.js`、`test/recent-x.test.cjs`、`tools/verify.cjs`。
+- 内容：站点摘要与 Apple 图标补全、非首页关闭标题打字机、修正 About 拼写并补充站内导览卡片、清理 `/links/` 占位项与失效头像；导航图标对齐、当前页激活态与高对比毛玻璃滚动底色；首页新增「最近文章」区块头、推文悬停与「查看更多」胶囊按钮、GitHub 热力图全宽对齐/月份刻度/图例/深色色阶修正/自定义悬浮气泡与折叠条美化；Moments 月份胶囊切换、仅看带图筛选、引用卡片、安全 URL 自动可点击、灯箱原帖直达与骨架屏；Portfolio 曲线图悬浮 Tooltip（不含相对 QQQ 超额收益）、持仓圆角卡片与锁定态细化、折叠说明条与骨架屏。
+- 验证：单元测试 8/8 通过、JS 语法检查与全量构建校验（59 个文件、19 个页面）通过，本地预览在桌面 `1280×720` 与移动 `390×844` 深浅双主题下零报错零横向溢出。
 
 ## 待讨论
 

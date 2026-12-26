@@ -28,3 +28,14 @@ test('current snapshot contains three separate posts',()=>{
   assert.equal(new Set(feed.map(p=>p.id)).size,3);
   assert.equal(renderFeed(feed).match(/<article>/g).length,3);
 });
+test('linkifies safe http/https urls while keeping hashtags and rejecting unsafe urls',()=>{
+  const html = renderFeed([{
+    id:'2128524139447333237',
+    text:'Read https://example.com/a?b=1&c=2#sec. Also #tag and javascript:alert(1) and https://user:pass@evil.test/x'
+  }]);
+  assert.match(html,/<a class="rx-link" href="https:\/\/example\.com\/a\?b=1&amp;c=2#sec" target="_blank" rel="noopener noreferrer">example\.com\/a\?b=1&amp;c=2#sec<\/a>\./);
+  assert.ok(html.includes('<span>#tag</span>'));
+  assert.ok(!html.includes('<span>#sec</span>'));
+  assert.ok(!html.includes('href="javascript:'));
+  assert.ok(!html.includes('href="https://user:pass@'));
+});

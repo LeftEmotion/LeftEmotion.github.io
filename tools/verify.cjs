@@ -1,14 +1,15 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const checks={
- 'index.html':['<title>YUTSING</title>','id="recent-x"','id="gh-activity"','/js/activity.js','/js/moments.js'],
- 'portfolio/index.html':['data-native-cursor','id="mythra-pf"','id="mp-qqq"','/js/portfolio.js','/css/portfolio.css'],
- 'moments/index.html':['id="moments"','/css/moments.css','/js/moments.js'],
+ 'index.html':['<title>YUTSING</title>','class="home-posts-head"','id="recent-x"','id="gh-activity"','class="gh-legend"','/js/activity.js','/js/moments.js','aria-current="page" href="/"'],
+ 'portfolio/index.html':['data-native-cursor','id="mythra-pf"','id="mp-qqq"','id="mp-tip"','/js/portfolio.js','/css/portfolio.css','aria-current="page" href="/portfolio/"'],
+ 'moments/index.html':['id="moments"','/css/moments.css','/js/moments.js','aria-current="page" href="/moments/"'],
+ 'about/index.html':['following platforms','class="about-note"','aria-current="page" href="/about/"'],
  'js/portfolio.js':['/qqq.json','/portfolio/holdings.json'],
- 'js/moments.js':['/moments.json','/recent-x.json'],
+ 'js/moments.js':['/moments.json','/recent-x.json','mm-months','rx-origin'],
  'rss.xml':['<rss version="2.0"','<link>https://yutsingleen.com/','<item>','</channel></rss>'],
  'js/site-search.js':['/site-search.json','local-search-result'],
- 'css/site-details.css':['.site-credit'],
- 'js/activity.js':['/activity.json'],
+ 'css/site-details.css':['.site-credit','.is-active'],
+ 'js/activity.js':['/activity.json','gh-tip'],
  'mouse-1222/pointer.js':['BAClickFX']
 };
 for(const [file,marks] of Object.entries(checks)){

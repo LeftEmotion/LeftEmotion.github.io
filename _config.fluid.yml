@@ -1,4 +1,11 @@
 favicon: /img/kei_sample.jpg
+apple_touch_icon: /img/kei_sample.jpg
+
+fun_features:
+  typing:
+    enable: true
+    scope:
+      - home
 
 navbar:
   blog_title: "余情岂是为他人"
@@ -18,7 +25,7 @@ about:
   enable: true
   avatar: /images/momoi.jpg
   name: "YUTSING"
-  intro: "You can find me on the following platfroms"
+  intro: "You can find me on the following platforms"
   icons:
     - { class: "iconfont icon-github-fill", link: "https://github.com/LeftEmotion", tip: "GitHub" }
     - { class: "iconfont icon-twitter-fill", link: "https://twitter.com/YuTsingLeen", tip: "Twitter" }
@@ -27,9 +34,9 @@ about:
 links:
   enable: true
   items:
-    - { title: "余情岂是为他人", intro: "The blog to the road", link: "https://hexo.fluid-dev.com/", avatar: "/img/favicon.png" }
-    - { title: "Fluid Docs", intro: "主题使用指南", link: "https://hexo.fluid-dev.com/docs/", avatar: "/img/favicon.png" }
-    - { title: "Fluid Repo", intro: "主题 GitHub 仓库", link: "https://github.com/fluid-dev/hexo-theme-fluid", avatar: "/img/favicon.png" }
+    - { title: "Hexo", intro: "快速、简洁且高效的博客框架", link: "https://hexo.io/", avatar: "/img/fluid.png" }
+    - { title: "Fluid Docs", intro: "主题使用指南", link: "https://hexo.fluid-dev.com/docs/", avatar: "/img/fluid.png" }
+    - { title: "Fluid Repo", intro: "主题 GitHub 仓库", link: "https://github.com/fluid-dev/hexo-theme-fluid", avatar: "/img/fluid.png" }
 
 post:
   meta:
