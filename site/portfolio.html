@@ -1,0 +1,23 @@
+<section id="mythra-pf" lang="zh-CN" aria-label="投资组合">
+ <div class="charts">
+  <section class="trend">
+   <div class="flex"><h2>近一个月收益率</h2><span class="sub">IBKR · TWR</span></div>
+   <div class="reading"><strong class="big" id="mp-now">—</strong><span id="mp-qqq">QQQ …</span><span id="mp-day" class="sub"></span></div>
+   <div class="draw"><svg id="mp-line" role="img" aria-label="近一个月累计收益率"></svg><input id="mp-cursor" class="scrub" type="range" min="0" step="1" aria-label="查看不同日期的累计收益率"></div>
+  </section>
+  <section class="alloc">
+   <div class="flex"><h2>持仓分布</h2><span class="sub">按市值</span></div>
+   <div class="breakout"><div class="circle"><svg id="mp-ring" viewBox="-80 -80 160 160" role="img" aria-label="股票和 ETF 市值分布"></svg><div class="core"><b id="mp-center"></b><span id="mp-caption" class="sub"></span></div></div>
+   <div class="legend" id="mp-legend"></div></div>
+  </section>
+ </div>
+ <section class="details">
+  <div class="flex"><h2>持仓明细</h2><time class="sub" id="mp-asof"></time></div>
+  <div class="flex tools"><div role="group" aria-label="筛选持仓" id="mp-tabs" class="tabs"></div><button type="button" id="mp-sort">收益率 ↓</button></div>
+  <div id="mp-list" aria-live="polite"></div>
+ </section>
+ <details class="sub"><summary>数据说明</summary>
+  <p>曲线为 IBKR 账户的时间加权累计收益率（TWR），按账户基准货币计算。每个点表示从区间开始至该日的表现。</p>
+  <p>圆环按股票和 ETF 的市值绝对值绘制，排除现金，扇区角度经取整。下方横条表示各项持仓相对平均成本的原币浮动收益率，不含分红、汇率变动及已实现盈亏。</p>
+ <p>蓝色虚线为 QQQ 美元复权收盘价累计收益，起点为区间首日前一交易日收盘，休市日沿用上次收盘。数据来自 Yahoo Finance。</p></details>
+</section>

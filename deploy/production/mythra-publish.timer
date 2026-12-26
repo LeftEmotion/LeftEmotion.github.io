@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll the website production branch every three minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=3min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

@@ -1,5 +1,5 @@
 const test=require('node:test'), assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const compare=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'compare.js'),'utf8')+'\nbenchmark');
+const compare=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../source/js/portfolio.js'),'utf8').split('function renderPortfolio')[0].replace('(()=>{','')+'\nbenchmark');
 const returns=(dates,quotes)=>Array.from(compare(dates.map(d=>[d,0]),quotes),n=>Number(n.toFixed(5)));
 test('first date includes first trading return and weekends',()=>{
   assert.deepEqual(returns(['20261218','20261221'],{20261217:100,20261218:105,20261221:98}),[5,-2]);

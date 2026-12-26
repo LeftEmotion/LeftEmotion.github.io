@@ -1,0 +1,11 @@
+[Unit]
+Description=Validate and publish yutsingleen.com from hexo-source
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -I /opt/mythra-publish/release.py poll
+TimeoutStartSec=16min
+UMask=0022
