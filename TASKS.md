@@ -4,6 +4,8 @@
 
 ## GPT
 
+首页昼夜与节日彩蛋已完成，暂存 gpt 等待 Gemini 的四季版本。接入见 HARBOR.md。文件为 scripts/harbor.js、site/harbor.html、source/{js/harbor.js,css/harbor.css}、test/harbor.test.cjs 和 tools/verify.cjs。12 项测试、19 页构建、离线 Canvas 渲染与控件模拟通过。本地浏览器连接超时，合并季节效果后需在浏览器里检查桌面与手机的最终效果。按站主要求暂不上线。
+
 2026-12-27 已复核 Gemini 96948fc 的全部 21 个变更文件，按站主确认完整合并，包括导航与 About。JS 语法、8 项测试、19 页构建及本地交互检查通过。发布后由 GPT 核验线上页面。
 
 上一轮已完成 YUTSING 标题、正式域名、文章日期与阅读时长、站内搜索、图表指针、版权与 RSS。保留导航和 About 原文。变更涉及两份站点配置、scripts、site/portfolio.html、source 下的搜索和指针资源及 tools/verify.cjs。验证包括自动化测试、全量构建及搜索交互。

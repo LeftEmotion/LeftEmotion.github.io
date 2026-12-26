@@ -1,5 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const checks={
+ 'js/harbor.js':['yutsing:sky','/img/default.png'],
+ 'css/harbor.css':['#harbor-controls'],
  'index.html':['<title>YUTSING</title>','class="home-posts-head"','id="recent-x"','id="gh-activity"','class="gh-legend"','/js/activity.js','/js/moments.js','aria-current="page" href="/"'],
  'portfolio/index.html':['data-native-cursor','id="mythra-pf"','id="mp-qqq"','id="mp-tip"','/js/portfolio.js','/css/portfolio.css','aria-current="page" href="/portfolio/"'],
  'moments/index.html':['id="moments"','/css/moments.css','/js/moments.js','aria-current="page" href="/moments/"'],
@@ -38,6 +40,9 @@ for(const f of fs.readdirSync('public',{recursive:true})){
   assert(s.includes(mark),f+' missing '+mark);
  }
  assert(!s.includes('https://leftemotion.github.io/'),f+' stale domain');
+ for(const mark of ['id="harbor"','id="harbor-season"','/js/harbor.js?v=','/css/harbor.css?v=']){
+  assert.equal(s.split(mark).length,f==='index.html'?2:1,f+' inconsistent home scene: '+mark);
+ }
  pages++;
 }
 assert(pages>=19,'missing existing routes');
