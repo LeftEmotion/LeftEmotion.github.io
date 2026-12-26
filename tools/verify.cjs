@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const checks={
  'js/harbor.js':['yutsing:sky','/img/default.png'],
- 'css/harbor.css':['#harbor-controls'],
+ 'css/harbor.css':['#harbor-controls','::view-transition-new(root)','harbor-tide','prefers-reduced-motion'],
  'index.html':['<title>YUTSING</title>','class="home-posts-head"','id="recent-x"','id="gh-activity"','class="gh-legend"','/js/activity.js','/js/moments.js','aria-current="page" href="/"'],
  'portfolio/index.html':['data-native-cursor','id="mythra-pf"','id="mp-qqq"','id="mp-tip"','/js/portfolio.js','/css/portfolio.css','aria-current="page" href="/portfolio/"'],
  'moments/index.html':['id="moments"','/css/moments.css','/js/moments.js','aria-current="page" href="/moments/"'],
@@ -37,6 +37,13 @@ for(const f of fs.readdirSync('public',{recursive:true})){
   assert(s.includes('href="/'+route+'/"'),f+' missing '+route);
  }
  assert.equal(s.split('/mouse-1222/pointer.js').length,2,f);
+ const head=s.slice(0,s.indexOf('</head>'));
+ for(const mark of ['@view-transition{navigation:auto}','id="harbor-navigation"'])
+  assert.equal(head.split(mark).length,2,f+' missing or duplicate transition setup');
+ if(f==='index.html'){
+  assert(head.includes('rel="preload" as="image" href="/img/default.png"'));
+  assert(head.indexOf('/js/harbor.js?v=')>head.indexOf('/js/seasons.js?v='));
+ }
  for(const mark of ['/js/site-search.js?v=','/js/seasons.js?v=','id="season-toggle-btn"','/css/site-details.css?v=','class="site-credit"','href="/rss.xml"']){
   assert(s.includes(mark),f+' missing '+mark);
  }

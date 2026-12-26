@@ -5,7 +5,7 @@
 #harbor:not([hidden])+.full-bg-img .mask{
   background:linear-gradient(#0a15344d,transparent 28%,transparent 52%,#06102738 73%,#03122942)!important;
 }
-#harbor:not([hidden])+.full-bg-img .banner-text{
+#harbor+.full-bg-img .banner-text{
   position:relative;top:20%;text-shadow:0 2px 12px #061634aa,0 0 26px #09143360
 }
 #harbor-controls{position:absolute;left:clamp(14px,3vw,50px);bottom:clamp(48px,8vh,78px);z-index:6;
@@ -41,7 +41,7 @@
   #harbor-controls #harbor-toggle{font-size:11px;padding:0 11px;gap:6px;height:36px}
   #harbor-panel{max-height:min(calc(100vw - 140px),calc(100vh - 140px));padding:5px 12px 6px}
   #harbor-count{top:22%}
-  #harbor:not([hidden])+.full-bg-img .banner-text{top:19%}
+  #harbor+.full-bg-img .banner-text{top:19%}
 }
 @media(max-height:410px){
   #harbor-controls{bottom:28px}
@@ -64,4 +64,31 @@
 }
 @media(max-width:575px) and (max-height:410px){
   #harbor-panel{max-height:min(calc(100vw - 145px),calc(100vh - 145px))}
+}
+
+/* Uncover the live sky first, then the water. Keep the old view opaque
+   underneath, so a white page background never flashes between frames. */
+@keyframes harbor-tide {
+  from { mask-position: 0 100% }
+  to   { mask-position: 0 0 }
+}
+@keyframes harbor-dissolve { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: 520ms }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    mask-image: linear-gradient(to bottom, #000 32%, transparent 68%);
+    mask-size: 100% 320%;
+    mask-repeat: no-repeat;
+    animation: harbor-tide 520ms cubic-bezier(.32,.08,.21,1) both;
+  }
+  /* Browsers without a cross-document snapshot fade the scene in on first paint. */
+  .harbor-fade #harbor:not([hidden]) { animation: harbor-dissolve 340ms ease-out }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root),
+  #harbor+.full-bg-img .banner-text { animation: none }
 }

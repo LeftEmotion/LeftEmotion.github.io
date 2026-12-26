@@ -484,6 +484,8 @@ function start(){
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(banner);
   else window.addEventListener('resize',resize);
 }
-picture.onload=start;
 picture.src='/img/default.png';
+// A preloaded image can paint the first scene without waiting for another task.
+if(picture.complete && picture.naturalWidth)start();
+else picture.onload=start;
 })();
