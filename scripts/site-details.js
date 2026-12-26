@@ -47,8 +47,19 @@ hexo.extend.generator.register('public-indexes',function(locals){
     '<atom:link href="'+xml(root)+'rss.xml" rel="self" type="application/rss+xml"/>\n'+items.join('\n')+'\n</channel></rss>';
   return [{path:'site-search.json',data:JSON.stringify([...entries.values()])},{path:'rss.xml',data:feed}];
 });
-hexo.extend.filter.register('after_render:html',html=>{
+function activeNav(p){
+  if(!p || p==='index.html' || p.startsWith('page/'))return '/';
+  for(const seg of ['archives','categories','tags','portfolio','moments','about']){
+    if(p===seg+'/index.html' || p.startsWith(seg+'/'))return '/'+seg+'/';
+  }
+  return '';
+}
+hexo.extend.filter.register('after_render:html',(html,data)=>{
   if(!html.includes('id="navbar"'))return html;
+  const active=activeNav(data && data.path);
+  if(active){
+    html=html.replace('<a class="nav-link" href="'+active+'"','<a class="nav-link is-active" aria-current="page" href="'+active+'"');
+  }
   const credit='<div class="site-credit"><span>© 2024–'+thisYear+' YUTSING</span>'+
     '<span aria-hidden="true">·</span><a href="/rss.xml" type="application/rss+xml" aria-label="RSS 订阅文章">'+
     '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="13" r="1.7"/>'+

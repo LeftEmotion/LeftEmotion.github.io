@@ -5,3 +5,74 @@
 #modalSearch .search-feedback{color:var(--sec-text-color);font-size:.94rem;text-align:center}
 #modalSearch .search-feedback:not(:empty){padding:0 0 1.3rem}
 #modalSearch .search-list-content{overflow-wrap:anywhere}
+
+/* Navbar alignment, active indicator and frosted glass contrast */
+#navbar.scrolling-navbar{
+  background-color:rgba(24,36,50,.24);
+  transition:background-color .14s ease-out,padding .25s ease
+}
+#navbar .nav-item .nav-link{display:inline-flex;align-items:center;justify-content:center;gap:.34rem;position:relative;border-radius:6px}
+#navbar .nav-item .nav-link i{line-height:1;display:inline-flex;align-items:center;justify-content:center}
+#navbar .nav-item .nav-link .nav-svg{flex:none;display:block;transform:translateY(-.03em)}
+#navbar .nav-item .nav-link.is-active{color:#fff;font-weight:600}
+@media (min-width:992px){
+  #navbar .nav-item .nav-link.is-active::after{content:"";position:absolute;left:.55rem;right:.55rem;bottom:1px;height:2px;border-radius:999px;background:currentColor;opacity:.9}
+}
+@media (max-width:991.98px){
+  #navbar .nav-item .nav-link.is-active{background:rgba(255,255,255,.12);padding-inline:1rem}
+}
+.navbar.top-nav-collapse,#navbar:not(.navbar-dark),.navbar .dropdown-collapse{
+  background-color:rgba(47,65,84,.9)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%)
+}
+.navbar.navbar-col-show,#navbar:has(.navbar-collapse.show),#navbar:has(.navbar-collapse.collapsing){
+  background-color:rgba(47,65,84,.96)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%)
+}
+[data-user-color-scheme="dark"] .navbar.top-nav-collapse,
+[data-user-color-scheme="dark"] #navbar:not(.navbar-dark),
+[data-user-color-scheme="dark"] .navbar .dropdown-collapse{
+  background-color:rgba(24,36,50,.92)!important
+}
+[data-user-color-scheme="dark"] .navbar.navbar-col-show,
+[data-user-color-scheme="dark"] #navbar:has(.navbar-collapse.show),
+[data-user-color-scheme="dark"] #navbar:has(.navbar-collapse.collapsing){
+  background-color:rgba(24,36,50,.96)!important
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-user-color-scheme]) .navbar.top-nav-collapse,
+  :root:not([data-user-color-scheme]) #navbar:not(.navbar-dark),
+  :root:not([data-user-color-scheme]) .navbar .dropdown-collapse{
+    background-color:rgba(24,36,50,.9)!important
+  }
+  :root:not([data-user-color-scheme]) .navbar.navbar-col-show,
+  :root:not([data-user-color-scheme]) #navbar:has(.navbar-collapse.show),
+  :root:not([data-user-color-scheme]) #navbar:has(.navbar-collapse.collapsing){
+    background-color:rgba(24,36,50,.96)!important
+  }
+}
+
+/* About page intro and section cards */
+.about-content .about-note{max-width:680px;margin:0 auto;text-align:center;color:var(--sec-text-color)}
+.about-content .about-note p{margin:0 auto 1.4rem;line-height:1.75;font-size:.96rem}
+.about-content .about-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;text-align:left}
+.about-content .about-links a{
+  display:flex;flex-direction:column;gap:.28rem;padding:.95rem 1.05rem;border-radius:12px;
+  border:1px solid var(--line-color);background:var(--board-bg-color);text-decoration:none;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease
+}
+.about-content .about-links a strong{font-size:.95rem;font-weight:620;color:var(--text-color)}
+.about-content .about-links a span{font-size:.82rem;line-height:1.5;color:var(--sec-text-color)}
+.about-content .about-links a:hover,.about-content .about-links a:focus-visible{
+  background:var(--link-hover-bg-color);border-color:var(--post-link-color);transform:translateY(-2px);text-decoration:none
+}
+.about-content .about-links a:hover strong{color:var(--post-link-color)}
+@media (max-width:640px){
+  .about-content .about-links{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #navbar.scrolling-navbar,.about-content .about-links a{transition:none}
+  .about-content .about-links a:hover,.about-content .about-links a:focus-visible{transform:none}
+}

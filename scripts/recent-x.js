@@ -6,9 +6,13 @@ const {renderFeed} = require('../lib/recent-x.cjs');
 const read = name => fs.readFileSync(path.join(hexo.base_dir,name),'utf8');
 const view = name => read('site/'+name+'.html');
 hexo.extend.generator.register('blog-sections',()=>{
+  const descriptions={
+    portfolio:'IBKR 收益率曲线、QQQ 对比与持仓分布',
+    moments:'按月整理的 X 动态与图文时间线'
+  };
   const sections=['portfolio','moments'].map(name=>({
     path:name+'/index.html', layout:['page'],
-    data:{layout:'page',title:name[0].toUpperCase()+name.slice(1),banner_img_height:26,content:view(name)}
+    data:{layout:'page',title:name[0].toUpperCase()+name.slice(1),description:descriptions[name],banner_img_height:26,content:view(name)}
   }));
   sections.push({path:'css/moments.css',data:read('source/css/recent-x.css').replaceAll('#recent-x','#moments')});
   return sections;
@@ -26,10 +30,14 @@ hexo.extend.filter.register('after_render:html',function(html,data){
   html=html.replace(/<li class="nav-item">\s*<a class="nav-link" href="\/about\/"/,s=>view('nav')+s);
   const add=files=>html.replace('</head>',tags(files)+'\n</head>');
   if(data.path==='index.html'){
+    const first=html.indexOf('<div class="row mx-auto index-card">');
+    if(first<0)throw Error('Home index cards missing');
+    const postsHead='<div class="home-posts-head" lang="zh-CN"><h2>最近文章</h2><a href="/archives/">全部归档 ↗</a></div>';
+    html=html.slice(0,first)+postsHead+html.slice(first);
     const last=[...html.matchAll(/<\/article>\s*<\/div>/g)].at(-1);
-    if(!last||!html.includes('index-card'))throw Error('Home index cards missing');
+    if(!last)throw Error('Home index cards missing');
     const posts=JSON.parse(read('source/_data/recent-x.json'));
-    const feed=renderFeed(posts).replace('</section>','<a class="rx-more" href="/moments/">查看更多动态 →</a></section>');
+    const feed=renderFeed(posts).replace('</section>','<div class="rx-more-wrap"><a class="rx-more" href="/moments/">查看更多动态 →</a></div></section>');
     const i=last.index+last[0].length;
     html=html.slice(0,i)+feed+view('activity')+html.slice(i);
     return add(['css/recent-x.css','css/extras.css','js/moments.js','js/activity.js']);

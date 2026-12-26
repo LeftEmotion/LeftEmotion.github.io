@@ -36,6 +36,10 @@ function benchmark(curve,prices){
 
 function renderPortfolio(data) {
   let q=[];
+  const root=document.getElementById('mythra-pf');
+  root.removeAttribute('data-loading');
+  root.removeAttribute('aria-busy');
+  const get=id=>root.querySelector('#mp-'+id);
   fetch('/qqq.json',{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(8000)})
     .then(r=>{if(!r.ok)throw Error();return r.json()})
     .then(values=>{
@@ -45,8 +49,6 @@ function renderPortfolio(data) {
       plot();
     }).catch(()=>{get('qqq').textContent='QQQ 暂无同期数据'});
 
-  const root=document.getElementById('mythra-pf');
-  const get=id=>root.querySelector('#mp-'+id);
   const make=(tag,cls,content)=>{
     const el=document.createElement(tag);
     el.className=cls;
@@ -66,10 +68,11 @@ function renderPortfolio(data) {
   const fmtDate=d=>d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6);
   const points=data.curve.map(([d,r])=>({d,r,x:Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6))}));
   const last=points.length-1;
-  const line=get('line'),range=get('cursor');
+  const line=get('line'),range=get('cursor'),tip=get('tip');
   range.max=last;range.value=last;
   line.setAttribute('aria-label','近一个月累计收益率，'+md(points[0].d)+' 至 '+md(points[last].d)+'，期末 '+pct(points[last].r));
   const tone=points[last].r<0?'var(--fall)':'var(--rise)';
+  let activeTip=false;
   function plot(){
     const w=line.clientWidth,h=line.clientHeight;
     if(!w||!h)return;
@@ -102,29 +105,54 @@ function renderPortfolio(data) {
     if(q.length)svg(line,'path',{d:'M'+points.map((p,i)=>x(p)+' '+y(q[i])).join(' L'),fill:'none',stroke:blue,'stroke-width':2,'stroke-dasharray':'5 4'});
     const qdot=q.length&&svg(line,'circle',{r:3.6,fill:blue,stroke:'var(--paper)','stroke-width':1.5});
     const guide=svg(line,'line',{y1:top,y2:bottom,stroke:'var(--hint)','stroke-opacity':.55,'stroke-dasharray':'3 3'});
-    const halo=svg(line,'circle',{r:8,fill:tone,opacity:.16}),dot=svg(line,'circle',{r:4,fill:tone,stroke:'var(--paper)','stroke-width':1.5});
-    function inspect(i){
-      const p=points[i],px=x(p);
-      for(const n of [dot,halo]){n.setAttribute('cx',px);n.setAttribute('cy',y(p.r))}
-      guide.setAttribute('x1',px);guide.setAttribute('x2',px);guide.style.display=i===last?'none':'';
+    const halo=svg(line,'circle',{r:8,fill:tone,opacity:.18,class:'live-halo'}),dot=svg(line,'circle',{r:4,fill:tone,stroke:'var(--paper)','stroke-width':1.5});
+    function inspect(i,showTip){
+      const p=points[i],px=x(p),py=y(p.r);
+      for(const n of [dot,halo]){n.setAttribute('cx',px);n.setAttribute('cy',py)}
+      halo.classList.toggle('is-resting',!showTip&&i===last);
+      guide.setAttribute('x1',px);guide.setAttribute('x2',px);guide.style.display=i===last&&!showTip?'none':'';
       get('now').textContent=pct(p.r);get('now').className='big '+sign(p.r);
-      get('day').textContent=i===last?md(points[0].d)+' – '+md(p.d):fmtDate(p.d);
+      get('day').textContent=i===last&&!showTip?md(points[0].d)+' – '+md(p.d):fmtDate(p.d);
       if(qdot){
         qdot.setAttribute('cx',px);qdot.setAttribute('cy',y(q[i]));
         get('qqq').textContent='QQQ '+pct(q[i]);
       }
       range.value=i;range.setAttribute('aria-valuetext',fmtDate(p.d)+' IBKR '+pct(p.r)+(qdot?' QQQ '+pct(q[i]):''));
+      if(tip){
+        activeTip=!!showTip;
+        if(showTip){
+          tip.replaceChildren();
+          tip.append(make('div','tip-date',fmtDate(p.d)));
+          const r1=make('div','tip-row');
+          const d1=make('i','tip-dot');d1.style.background=tone;
+          r1.append(d1,make('span','','IBKR'),make('b',sign(p.r),pct(p.r)));
+          tip.append(r1);
+          if(qdot){
+            const r2=make('div','tip-row');
+            r2.append(make('i','tip-dash'),make('span','','QQQ'),make('b','qqq',pct(q[i])));
+            tip.append(r2);
+          }
+          tip.hidden=false;
+          const tw=tip.offsetWidth,th=tip.offsetHeight;
+          const tx=px+12+tw<=right?px+12:Math.max(left,px-tw-12);
+          const anchorY=qdot?Math.min(py,y(q[i])):py;
+          const ty=Math.max(top,Math.min(bottom-th,anchorY-th/2));
+          tip.style.transform='translate3d('+Math.round(tx)+'px,'+Math.round(ty)+'px,0)';
+        }else{
+          tip.hidden=true;
+        }
+      }
     }
     const move=e=>{
       const px=e.clientX-line.getBoundingClientRect().left;
-      inspect(points.reduce((k,p,i)=>Math.abs(px-x(p))<Math.abs(px-x(points[k]))?i:k,0));
+      inspect(points.reduce((k,p,i)=>Math.abs(px-x(p))<Math.abs(px-x(points[k]))?i:k,0),true);
     };
     line.onpointermove=move;line.onpointerdown=move;
-    line.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(last)};
-    line.onpointercancel=()=>inspect(last);
-    range.oninput=()=>inspect(+range.value);range.onblur=()=>inspect(last);
-    range.onkeydown=e=>{if(e.key==='Escape')inspect(last)};
-    inspect(+range.value);
+    line.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(last,false)};
+    line.onpointercancel=()=>inspect(last,false);
+    range.oninput=()=>inspect(+range.value,true);range.onblur=()=>inspect(last,false);
+    range.onkeydown=e=>{if(e.key==='Escape')inspect(last,false)};
+    inspect(+range.value,activeTip);
   }
   new ResizeObserver(plot).observe(line.parentElement);plot();
   const colors=['#5378ac','#38958c','#9082b7','#d2a15b','#699dbb','#ce8279','#97ad83','#748399'];
@@ -167,6 +195,7 @@ function renderPortfolio(data) {
     r.key.setAttribute('aria-label',r.ticker+'，持仓收益率 '+pct(r.return));
     bind(r.key,r);legend.append(r.key);
     const row=r.row=make('button','item'),stock=make('span','stock');
+    row.style.setProperty('--item-color',r.color);
     stock.append(swatch(),make('b','',r.ticker),make('span','sub',r.name));
     const rail=make('span','rail '+sign(r.return)),bar=make('i','');
     bar.style.width=50*Math.abs(r.return||0)/peak+'%';rail.append(bar);
@@ -198,6 +227,8 @@ fetch('/portfolio/holdings.json',{cache:'no-store',credentials:'omit'}).then(res
    renderPortfolio(data)
 }).catch(()=>{
    const el=document.getElementById('mythra-pf');
+   el.removeAttribute('data-loading');
+   el.removeAttribute('aria-busy');
    el.textContent='暂时无法获取组合数据，请稍后刷新。';
 });
 })();
