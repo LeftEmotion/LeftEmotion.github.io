@@ -140,7 +140,7 @@ function heavens(c){
   const x=w*(.19+.62*u),y=horizon-unit*(.015+.275*sin(pi*u));
   const light=day?'#fff6cd':'#fff4de';
   const a=clamp(Math.min(u,1-u)*13);
-  celestial={x,y,a,light};
+  celestial={x,y,a,light,day};
   c.save();c.globalAlpha=a;
   halo(c,x,y,unit*(day ? .36:.135),day?pal[6]:accent,day ? .7:.34);
   const r=unit*(day ? .033:.023);
@@ -396,10 +396,11 @@ function active(){return visible&&!document.hidden&&w>0&&h>0}
 function notify(){
   const preview=!!(slot.value||calendar.value);
   const mode=!active()?'hidden':paused?'still':'running';
-  const key=[scene.date,scene.phase,scene.holiday,pal[4],mode,preview,scene.light,scene.midnightShow].join();
+  const sun=celestial?.day ? {x:celestial.x/w,y:celestial.y/h,strength:celestial.a} : null;
+  const key=[sun?.x,sun?.y,paused,scene.date,scene.phase,scene.holiday,pal[4],mode,preview,scene.light,scene.midnightShow].join();
   if(key===lastState)return;
   lastState=key;
-  const detail={date:scene.date,phase:scene.phase,holiday:scene.holiday,light:scene.light,accent:pal[4],motion:mode,preview};
+  const detail={sun,paused,date:scene.date,phase:scene.phase,holiday:scene.holiday,light:scene.light,accent:pal[4],motion:mode,preview};
   Object.assign(banner.dataset,{skyDate:detail.date,sky:detail.phase,holiday:detail.holiday,motion:mode,preview:String(preview)});
   banner.style.setProperty('--sky-accent',detail.accent);
   banner.style.setProperty('--sky-light',String(detail.light));
@@ -429,7 +430,7 @@ function update(force=false){
     host.toggleAttribute('data-night',scene.light<.4);
     const label=(slot.value||calendar.value?'预览 · ':'')+scene.clock+' JST';
     toggle.querySelector('span').textContent=label;
-    toggle.setAttribute('aria-label',label+'，昼夜与节日预览');
+    toggle.setAttribute('aria-label',label+'，昼夜、季节与节日预览');
     motion.textContent=paused?'开启动效':'暂停动效';
   }
   const count=by('count');

@@ -36,7 +36,7 @@ pnpm run preview
 | 近期动态和时间线 | source/js/moments.js、source/css/recent-x.css、source/css/extras.css |
 | GitHub 动态 | source/js/activity.js、source/css/extras.css |
 | 站内搜索、RSS 和页脚 | scripts/site-details.js、source/js/site-search.js、source/css/site-details.css |
-| 首页昼夜、节日及季节接入 | HARBOR.md、scripts/harbor.js、site/harbor.html、source/js/harbor.js、source/css/harbor.css |
+| 首页昼夜、节日及季节接入 | HARBOR.md、scripts/harbor.js、site/harbor.html、source/js/harbor.js、source/css/harbor.css、source/js/seasons.js、scripts/site-details.js、source/css/site-details.css |
 | 自定义光标 | source/mouse-1222、scripts/pointer.js |
 | 前端测试及产物检查 | test、deploy/extras/test.cjs、tools/verify.cjs |
 | 数据采集程序 | deploy/sync/update.py、deploy/extras/feeds.py |

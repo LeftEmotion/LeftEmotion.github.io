@@ -8,6 +8,7 @@ const text = html => plain(String(html || '').replace(/<\/(?:p|h[1-6]|li|pre)>/g
 const route = s => '/'+s.replace(/^\/+/,'').replace(/index\.html$/,'');
 const asset = name => '/'+name+'?v='+createHash('sha256').update(fs.readFileSync(path.join(hexo.source_dir,name))).digest('hex').slice(0,12);
 const script = asset('js/site-search.js');
+const seasonScript = asset('js/seasons.js');
 const style = asset('css/site-details.css');
 const thisYear = new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo',year:'numeric'});
 const pages = [
@@ -60,11 +61,13 @@ hexo.extend.filter.register('after_render:html',(html,data)=>{
   if(active){
     html=html.replace('<a class="nav-link" href="'+active+'"','<a class="nav-link is-active" aria-current="page" href="'+active+'"');
   }
+  const seasonToggle='\n          <li class="nav-item" id="season-toggle-btn">\n            <button class="nav-link season-btn" type="button" aria-label="切换季节特效" title="切换季节特效">\n              <span class="season-icon" aria-hidden="true"></span>\n              <span class="season-text">季节</span>\n            </button>\n          </li>';
   const credit='<div class="site-credit"><span>© 2024–'+thisYear+' YUTSING</span>'+
     '<span aria-hidden="true">·</span><a href="/rss.xml" type="application/rss+xml" aria-label="RSS 订阅文章">'+
     '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="13" r="1.7"/>'+
     '<path d="M1.5 7.5a7 7 0 0 1 7 7M1.5 2.2a12.3 12.3 0 0 1 12.3 12.3" stroke="currentColor" stroke-width="2" fill="none"/></svg>RSS</a></div>';
-  return html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="YUTSING" href="/rss.xml">\n<link rel="stylesheet" href="'+style+'">\n</head>')
+  return html.replace(/(<li class="nav-item" id="color-toggle-btn">[\s\S]*?<\/li>)/,'$1'+seasonToggle)
+    .replace('</head>','<link rel="alternate" type="application/rss+xml" title="YUTSING" href="/rss.xml">\n<link rel="stylesheet" href="'+style+'">\n<script defer src="'+seasonScript+'"></script>\n</head>')
     .replace('src="/js/local-search.js"','src="'+script+'"')
     .replace('<div class="footer-content">',credit+'\n<div class="footer-content">')
     .replace('aria-labelledby="ModalLabel"','aria-labelledby="site-search-label"')

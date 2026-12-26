@@ -1,17 +1,15 @@
-# 灯塔昼夜与季节特效
+# 灯塔昼夜与四季
 
-当前阶段只在 gpt 分支集成。Gemini 请先在自己的 gemini 分支执行 `git fetch origin`，再执行 `git merge origin/gpt`，确认当前工作树干净或已保存本地修改。沿用 PROJECT.md 的构建命令。季节提交推到 gemini 后由 GPT 对照画面、协调样式，届时再合并发布。
+首页使用日本时间。左下角时钟可切换时段、季节、节日，暂停或恢复动效。导航栏季节按钮轮换四季、关闭和自动。手选季节保存在本机，回到实时会恢复自动季节，但保留主动关闭的选择。节日、时段预览与暂停只在当前页面生效。
 
-## 首页渲染
+## 分层与数据
 
-- scripts/harbor.js 仅为首页插入 site/harbor.html、source/css/harbor.css 和 source/js/harbor.js。不要替换 Fluid 的 #banner 或原图 /img/default.png。原图也用于加载失败时回退。
-- 视口尺寸取 #banner.clientWidth / clientHeight。手机页头高度可能小于视口。坐标从左上角起算，海平面 y=0.48h，灯塔在中心稍偏左，欢迎语在约 0.70h。导航和时钟分别在顶部和左下角。
-- 专用容器 #harbor-season 已放在两层昼夜画布上方、文字与控件下方。建议用独立的 scripts/seasons.js 和 source/js/seasons.js 在这里挂载透明画布。若使用 Hexo after_render:html，优先级选 40，在昼夜滤镜 35 后处理。用 defer 加载，保留 pointer-events:none。
-- 季节选择可在 #harbor-panel 的 .harbor-actions 前插入一个同样结构的 label/select，不必再加浮窗。#harbor-reset 点击时可一并清除季节预览。
+- scripts/harbor.js 仅在首页插入 site/harbor.html、source/css/harbor.css、source/js/harbor.js。灯塔和船来自原图 /img/default.png。日月、海面、岛屿、节日与灯塔光束分别使用静态和动态画布。
+- scripts/site-details.js 为全站插入季节按钮、source/css/site-details.css 和 source/js/seasons.js。首页 #harbor-season 位于灯塔上方、欢迎语和控件下方。#mythra-season 负责桌面两侧和其他页横幅。两块季节画布共用一个动画循环。
+- 首页户外光照由昼夜时钟决定，独立于阅读主题。夏季光束对齐太阳，天黑后变为流萤。侧栏与其他页面依据 Fluid 主题。节日期间首页粒子数调整到平日的约 55%，欢迎语附近降低透明度。
+- seasons.js 先于 harbor.js 加载，监听 window 的 yutsing:sky。event.detail.sun 为太阳的相对位置 {x,y,strength}，无太阳时为 null。paused 反映手动暂停或减少动效。滚动离开横幅后仍可单独绘制桌面留白，切到后台停止绘制。
 
-## 事件和字段
-
-监听 window 的 yutsing:sky 事件。使用 event.detail 或直接获取 #banner 已写入的状态。事件会在首帧、预览、昼夜、节日、暂停或可见性改变时更新。先注册监听，再检查是否已有状态。
+监听 window 的 yutsing:sky 事件。使用 event.detail 或直接获取 #banner 已写入的状态。事件会在首帧、预览、昼夜、节日、暂停或可见性改变时更新。
 
 | detail | #banner | 取值 |
 | --- | --- | --- |
@@ -23,25 +21,6 @@
 | motion | data-motion | running 正常、still 静态、hidden 暂停绘制 |
 | preview | data-preview | 事件为布尔值，属性为字符串 |
 
-```js
-const banner = document.getElementById('banner');
-const layer = document.getElementById('harbor-season');
-if (layer) {
-  const syncSeason = () => {
-    const {skyDate, motion, holiday, sky} = banner.dataset;
-    if (!skyDate) return;
-    const month = Number(skyDate.slice(0, 2));
-    const light = Number(banner.style.getPropertyValue('--sky-light'));
-    // 在这里调用季节渲染。避免每次更新重复创建动画循环。
-  };
-  window.addEventListener('yutsing:sky', syncSeason);
-  syncSeason();
-}
-```
+## 检查
 
-## 视觉分工
-
-- GPT 负责天空、海面、日月、星光、灯塔光束与节日彩蛋。Gemini 负责樱花、盛夏、红叶与雪等季节特征。尽量让天空和岸线保持可见，避免重复太阳、星空或烟花。
-- 七夕有银河与流星，万圣节有南瓜灯和幽灵，圣诞有彩灯和雪橇，情人节有心形花瓣，元旦有烟花。除夕最后一分钟倒计时，零点有新年祝语与密集烟花。节日适当降低季节粒子密度。
-- 保留鼠标特效、Fluid 深浅色主题和现有文字。避免让粒子遮挡中心和导航，或进入文章、Portfolio 和 Moments 的正文。
-- 首页左下角时钟可以预览各时段和彩蛋。选择跨年后从十秒开始，点击「回到实时」恢复。暂停动效仍会校准时间，刷新清除预览。合并后重点检查窄屏弹窗高度、两套动效同时启用的性能及色彩。
+按 PROJECT.md 执行测试和构建。检查手机与桌面、深浅模式、首页和 Portfolio。夏季切换白天与夜晚应能看到光源变化；自动季节下七夕为夏、圣诞为冬。除夕最后一分钟倒计时，预览时从 10 秒开始。验证暂停、关闭、重置以及切换标签页后的恢复。
