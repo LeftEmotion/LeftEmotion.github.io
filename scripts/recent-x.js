@@ -38,8 +38,7 @@ hexo.extend.filter.register('after_render:html',function(html,data){
     const name=data.path.split('/')[0];
     html=html.replace(/<article class="page-content">[\s\S]*?<\/article>\s*<\/article>/,()=>view(name))
       .replace('height: 26vh;','height: clamp(175px, 26vh, 274px);')
-      .replace('col-12 col-md-10 m-auto','col-12 col-lg-11 m-auto')
-      .replace('https://leftemotion.github.io/'+data.path,'https://yutsingleen.com/'+name+'/');
+      .replace('col-12 col-md-10 m-auto','col-12 col-lg-11 m-auto');
     return add(name==='portfolio'?['css/portfolio.css','js/portfolio.js']:['css/moments.css','css/extras.css','js/moments.js']);
   }
   return html;

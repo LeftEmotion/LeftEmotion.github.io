@@ -1,0 +1,7 @@
+.site-credit,.site-credit a{display:flex;align-items:center;justify-content:center}
+.site-credit{gap:.7rem;font-size:.91rem;flex-wrap:wrap}
+.site-credit a{gap:.35rem;min-height:2rem}
+.site-credit+.footer-content{font-size:.8rem;color:var(--sec-text-color)}
+#modalSearch .search-feedback{color:var(--sec-text-color);font-size:.94rem;text-align:center}
+#modalSearch .search-feedback:not(:empty){padding:0 0 1.3rem}
+#modalSearch .search-list-content{overflow-wrap:anywhere}

@@ -33,3 +33,11 @@
     cursor: url("./still.png") 0 0, auto !important;
   }
 }
+/* Match the pointer script's opt-out, including before the first move. */
+@media (any-pointer: fine) {
+  html #mythra-pf [data-native-cursor],
+  html #mythra-pf [data-native-cursor] * { cursor: default !important; }
+  html #mythra-pf [data-native-cursor] .draw,
+  html #mythra-pf [data-native-cursor] .draw * { cursor: crosshair !important; }
+  html #mythra-pf [data-native-cursor] :is(.sector,button,button *) { cursor: pointer !important; }
+}
